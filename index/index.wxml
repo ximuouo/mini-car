@@ -1,0 +1,43 @@
+<wxs module="utils">
+module.exports.max = function(n1, n2) {
+  return Math.max(n1, n2)
+}
+module.exports.len = function(arr) {
+  arr = arr || []
+  return arr.length
+}
+</wxs>
+<view class="container">
+  <view class="safe-area-top"></view>
+
+  <view class="content">
+    <scroll-view scroll-y class="device-list">
+      <view class="device-area" wx:if="{{devices.length > 0}}">
+        <view class="device-card" wx:for="{{devices}}" wx:key="id" bindtap="createBLEConnection" data-device-id="{{item.id}}" data-name="{{item.name || item.localName}}">
+          <view class="device-icon">
+            <image src="{{item.isCar ? '/resource/mini-car-logo-white.jpg' : '/resource/unknown.png'}}" mode="aspectFit"></image>
+          </view>
+          <view class="device-info">
+            <text class="device-name">{{item.name || item.localName}}</text>
+            <text class="device-signal">信号强度: {{item.rssi}}dBm({{utils.max(0, item.rssi + 100)}}%)</text>
+            <text class="device-signal">UUID: {{item.id}}</text>
+          </view>
+          <view class="connect-icon">
+            <text class="iconfont icon-right"></text>
+          </view>
+        </view>
+      </view>
+
+      <view class="no-device" wx:if="{{devices.length === 0}}">
+        <text>未找到海豹麦轮机器人设备</text>
+        <text>请确保设备已开启并在范围内</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="footer safe-area-bottom">
+    <button class="search-button {{isSearching ? 'searching' : ''}}" bindtap="toggleSearch">
+      {{isSearching ? '停止搜索' : '搜索设备'}}
+    </button>
+  </view>
+</view>
